@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هابينس بلازا — أكبر مول تجاري وترفيهي في صعيد مصر</title>
+<meta name="description" content="هابينس بلازا في مدينة قنا الجديدة: تسوّق، مطاعم، سينما، ولعب للأطفال في مكان واحد.">
+<meta name="theme-color" content="#FCB400">
+<style>
+  :root{
+    --amber:#FCB400; --amber-press:#E09E00; --ink:#2B2B2B; --muted:#6B6259;
+    --cream:#FFF8E7; --white:#FFFFFF;
+    --r-lg:20px; --r-md:16px; --r-sm:14px;
+    --shadow:0 6px 20px rgba(43,43,43,.08);
+    --hh:110px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:system-ui,"Segoe UI",Tahoma,sans-serif;
+    font-size:17px; line-height:1.85;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit}
+  h1,h2,h3{margin:0; font-weight:900; line-height:1.85}
+  p{margin:0}
+  ::selection{background:var(--amber); color:var(--ink)}
+  :focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:8px}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 18px}
+
+  /* Latin brand phrase — the only place letter-spacing is used */
+  .tag{
+    font-variant:small-caps; text-transform:lowercase; letter-spacing:.32em;
+    font-weight:700; font-size:14px; line-height:1.4; direction:ltr; unicode-bidi:isolate;
+    display:inline-block;
+  }
+
+  /* Demo strip */
+  .demo-strip{
+    background:var(--ink); color:var(--cream); text-align:center;
+    font-size:13px; padding:6px 12px; line-height:1.6;
+  }
+
+  /* Header */
+  header.site{
+    position:sticky; top:0; z-index:50; background:var(--white);
+    border-bottom:1px solid var(--cream); box-shadow:0 2px 12px rgba(43,43,43,.05);
+  }
+  .head-in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 16px; padding-top:8px; padding-bottom:6px}
+  .logo{display:block; text-decoration:none}
+  .logo img{height:44px; width:auto}
+  .logo .logo-text{font-weight:900; font-size:22px; color:var(--ink)}
+  .head-call{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    background:var(--amber); color:var(--ink); font-weight:800; font-size:14px;
+    padding:6px 14px; border-radius:999px; line-height:1.6;
+  }
+  .head-call:active{background:var(--amber-press)}
+  nav.menu{width:100%}
+  nav.menu ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; justify-content:space-between}
+  nav.menu a{
+    display:block; text-decoration:none; font-weight:800; font-size:15px;
+    padding:4px 12px; border-radius:999px; white-space:nowrap; color:var(--ink);
+  }
+  nav.menu a:hover{background:var(--cream)}
+  nav.menu a.active{background:var(--amber)}
+  nav.menu a:active{background:var(--amber-press)}
+  @media (min-width:860px){
+    .head-in{flex-wrap:nowrap; padding-top:10px; padding-bottom:10px}
+    .logo img{height:58px}
+    nav.menu{width:auto; margin-inline-start:auto}
+    nav.menu ul{gap:6px}
+    nav.menu a{font-size:16px; padding:6px 16px}
+  }
+
+  section{scroll-margin-top:calc(var(--hh) + 8px)}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    text-decoration:none; font-weight:900; font-size:17px; line-height:1.6;
+    padding:12px 22px; border-radius:var(--r-sm); border:0; cursor:pointer;
+    transition:transform .15s ease, background-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn-ink{background:var(--ink); color:var(--white)}
+  .btn-ink:active{background:var(--muted)}
+  .btn-white{background:var(--white); color:var(--ink)}
+  .btn-white:active{background:var(--cream)}
+  .btn-amber{background:var(--amber); color:var(--ink)}
+  .btn-amber:active{background:var(--amber-press)}
+
+  /* Hero */
+  .hero-sec{padding:16px 0 8px}
+  .hero{
+    background:var(--amber); border-radius:var(--r-lg); padding:26px 20px 20px;
+    display:grid; gap:22px; position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; width:260px; height:260px; border-radius:50%;
+    background:var(--cream); opacity:.22; top:-90px; left:-80px;
+  }
+  .hero-text{position:relative}
+  .hero .tag{color:var(--ink); opacity:.75; margin-bottom:6px}
+  .hero h1{font-size:clamp(30px,8.4vw,56px)}
+  .hero p.lead{font-size:clamp(17px,4.4vw,21px); font-weight:600; margin-top:8px; max-width:34ch}
+  .hero-btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .hero-btns .btn{flex:1 1 150px}
+  .hero-media{position:relative}
+  .hero-media .ph{
+    border-radius:var(--r-lg); overflow:hidden; background:var(--cream);
+    aspect-ratio:4/3; box-shadow:0 10px 30px rgba(43,43,43,.18);
+  }
+  .hero-media .ph img{width:100%; height:100%; object-fit:cover}
+  .smile-badge{
+    position:absolute; bottom:-10px; right:-6px; width:82px; height:82px;
+    background:var(--white); border-radius:50%; display:grid; place-items:center;
+    box-shadow:var(--shadow);
+  }
+  .chip{
+    position:absolute; top:12px; left:12px; background:var(--cream); color:var(--ink);
+    border-radius:999px; padding:6px 14px;
+  }
+  @media (min-width:860px){
+    .hero{grid-template-columns:1.1fr 1fr; align-items:center; padding:48px 44px}
+    .hero-btns .btn{flex:0 0 auto}
+  }
+
+  /* Section headings */
+  .sec{padding:44px 0}
+  .sec-white{background:var(--white)}
+  .sec-head{margin-bottom:22px}
+  .sec-head .tag{color:var(--muted)}
+  .sec-head h2{font-size:clamp(26px,6.6vw,40px)}
+  .sec-head h2::after{
+    content:""; display:block; width:64px; height:8px; border-radius:999px;
+    background:var(--amber); margin-top:4px;
+  }
+  .sec-head p{color:var(--muted); margin-top:8px; max-width:60ch}
+
+  /* Activities grid */
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr); gap:16px}}
+  @media (min-width:1000px){.grid{grid-template-columns:repeat(4,1fr); gap:20px}}
+  .card{
+    margin:0; background:var(--white); border-radius:var(--r-md); overflow:hidden;
+    box-shadow:var(--shadow); transition:transform .2s ease;
+  }
+  .card:hover{transform:translateY(-4px)}
+  .card .ph{aspect-ratio:4/3; background:var(--cream); overflow:hidden}
+  .card img{width:100%; height:100%; object-fit:cover; transition:transform .4s ease}
+  .card:hover img{transform:scale(1.05)}
+  .card figcaption{
+    padding:10px 12px 12px; font-weight:900; font-size:16px; line-height:1.6;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card figcaption::before{
+    content:""; flex:0 0 10px; height:10px; border-radius:50%; background:var(--amber);
+  }
+  @media (min-width:640px){.card figcaption{font-size:18px}}
+
+  /* Why */
+  .points{display:grid; gap:14px; list-style:none; margin:0; padding:0}
+  @media (min-width:860px){.points{grid-template-columns:repeat(3,1fr); gap:20px}}
+  .point{
+    background:var(--cream); border-radius:var(--r-lg); padding:22px 20px;
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  @media (min-width:860px){.point{flex-direction:column}}
+  .icon{
+    flex:0 0 56px; width:56px; height:56px; border-radius:16px; background:var(--amber);
+    display:grid; place-items:center;
+  }
+  .point h3{font-size:20px; line-height:1.6}
+  .point p{color:var(--muted); margin-top:4px}
+
+  /* Location */
+  .loc{
+    background:var(--white); border-radius:var(--r-lg); padding:24px 20px;
+    box-shadow:var(--shadow); display:grid; gap:18px;
+    border-top:10px solid var(--amber);
+  }
+  .loc .addr{font-size:clamp(20px,5vw,26px); font-weight:900}
+  .loc .desc{color:var(--muted)}
+  .map-link{font-weight:800; color:var(--ink); text-decoration:underline; text-decoration-color:var(--amber); text-decoration-thickness:3px; text-underline-offset:6px}
+  .map-link:hover{background:var(--cream)}
+  @media (min-width:860px){.loc{grid-template-columns:auto 1fr; align-items:center; padding:36px}}
+  .pin{width:84px; height:84px; border-radius:50%; background:var(--cream); display:grid; place-items:center}
+
+  /* Contact */
+  .contact{background:var(--amber)}
+  .contact .sec-head .tag{color:var(--ink); opacity:.7}
+  .contact .sec-head h2::after{background:var(--white)}
+  .contact .sec-head p{color:var(--ink)}
+  .phones{display:grid; grid-template-columns:1fr; gap:12px; list-style:none; margin:0; padding:0}
+  @media (min-width:560px){.phones{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1000px){.phones{grid-template-columns:repeat(4,1fr)}}
+  .phones a{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--white); border-radius:var(--r-md); padding:14px 18px;
+    text-decoration:none; font-weight:900; font-size:20px; box-shadow:0 4px 0 var(--amber-press);
+    transition:transform .15s ease;
+  }
+  .phones a:hover{transform:translateY(-2px)}
+  .phones a:active{transform:translateY(2px); box-shadow:0 2px 0 var(--amber-press); background:var(--cream)}
+  .phones .num{direction:ltr; unicode-bidi:isolate}
+  .phones .ic{width:40px; height:40px; border-radius:12px; background:var(--amber); display:grid; place-items:center; flex:0 0 40px}
+  .contact-addr{
+    margin-top:18px; background:var(--cream); border-radius:var(--r-md); padding:16px 18px;
+    display:flex; gap:12px; align-items:flex-start; font-weight:700;
+  }
+  .contact-addr small{display:block; color:var(--muted); font-weight:600; font-size:15px}
+
+  /* Footer */
+  footer{background:var(--ink); color:var(--cream); text-align:center; padding:28px 18px 32px}
+  footer .tag{color:var(--amber); margin-bottom:6px}
+  footer p{font-size:15px}
+</style>
+</head>
+<body>
+<div class="demo-strip">نسخة مقترحة من حمزة أحمد — تصميم تجريبي وليس الموقع الرسمي</div>
+
+<header class="site" id="top">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="هابينس بلازا — الرئيسية">
+      <img src="https://happinessplaza.com/wp-content/uploads/2024/03/happinessFooter-.png"
+           width="693" height="280" alt="شعار هابينس بلازا" id="logoImg">
+    </a>
+    <a class="head-call" href="tel:0963339001" aria-label="اتصل بنا على 0963339001">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      اتصل
+    </a>
+    <nav class="menu" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="#activities">أنشطتنا</a></li>
+        <li><a href="#why">لماذا هابينس</a></li>
+        <li><a href="#location">الموقع</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero-sec" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="tag" lang="en">Have a nice day</span>
+          <h1 id="hero-title">أكبر مول تجاري وترفيهي في صعيد مصر</h1>
+          <p class="lead">يوم كامل للعائلة: تسوّق، مطاعم، سينما، ولعب للأطفال في مكان واحد.</p>
+          <div class="hero-btns">
+            <a class="btn btn-ink" href="#activities">اكتشف الأنشطة</a>
+            <a class="btn btn-white" href="tel:0963339001">اتصل بنا</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="ph">
+            <img src="https://happinessplaza.com/wp-content/uploads/2024/06/happiness-island-min.jpg"
+                 alt="جزيرة هابينس" width="800" height="600">
+          </div>
+          <span class="chip tag" lang="en">Have a nice day</span>
+          <div class="smile-badge" aria-hidden="true">
+            <svg width="56" height="56" viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="26" fill="#FCB400"/>
+              <circle cx="19.5" cy="22" r="3.6" fill="#2B2B2B"/>
+              <circle cx="36.5" cy="22" r="3.6" fill="#2B2B2B"/>
+              <path d="M16 32 Q28 45 40 32" fill="none" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities -->
+  <section class="sec" id="activities" aria-labelledby="act-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag" lang="en">Fun for everyone</span>
+        <h2 id="act-title">أنشطتنا</h2>
+        <p>كل اللي تحتاجه العائلة لليوم الحلو: من التسوّق والأكل لحد اللعب والسينما والاسترخاء.</p>
+      </div>
+      <div class="grid" id="actGrid"></div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="sec sec-white" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag" lang="en">Why Happiness</span>
+        <h2 id="why-title">لماذا هابينس بلازا</h2>
+      </div>
+      <ul class="points">
+        <li class="point">
+          <span class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg>
+          </span>
+          <div>
+            <h3>مساحة واسعة للجميع</h3>
+            <p>يقع المول على مساحة 30 ألف متر مربع تقريباً.</p>
+          </div>
+        </li>
+        <li class="point">
+          <span class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".8" fill="#2B2B2B"/><circle cx="15" cy="10" r=".8" fill="#2B2B2B"/><path d="M8 14.5c1.1 1.5 2.5 2.2 4 2.2s2.9-.7 4-2.2"/></svg>
+          </span>
+          <div>
+            <h3>تسوّق وترفيه في مكان واحد</h3>
+            <p>يعتمد على التكامل بين جانبه التجاري والترفيهي لتقديم تجربة تسوق وترفيه متكاملة للعائلة.</p>
+          </div>
+        </li>
+        <li class="point">
+          <span class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </span>
+          <div>
+            <h3>قريب منك</h3>
+            <p>في مدينة قنا الجديدة، على بعد 8 كم من مدينة قنا على طريق قنا – سفاجا، وقريب من الأقصر وسوهاج أيضاً.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="sec" id="location" aria-labelledby="loc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag" lang="en">Find us</span>
+        <h2 id="loc-title">الموقع</h2>
+      </div>
+      <div class="loc">
+        <div class="pin" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="#FCB400" stroke="#2B2B2B" stroke-width="1.6" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="#FFFFFF"/></svg>
+        </div>
+        <div>
+          <p class="addr">مدينة قنا الجديدة، الحي الأول، قنا، مصر</p>
+          <p class="desc">مدينة قنا الجديدة، الحي الأول، على بعد 8 كم من مدينة قنا، على طريق قنا – سفاجا، ما يجعله قريباً من الأقصر وسوهاج أيضاً.</p>
+          <p style="margin-top:10px">
+            <a class="map-link" href="https://maps.google.com/?q=Happiness+Plaza+New+Qena" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="sec contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag" lang="en">Say hello</span>
+        <h2 id="contact-title">اتصل بنا</h2>
+        <p>يسعدنا نسمع منك — اضغط على أي رقم للاتصال مباشرة.</p>
+      </div>
+      <ul class="phones" id="phoneList"></ul>
+      <div class="contact-addr">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 26px;margin-top:4px"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div>
+          <small>العنوان</small>
+          مدينة قنا الجديدة، الحي الأول، قنا، مصر
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="tag" lang="en">Have a nice day</span>
+  <p>هابينس بلازا © 2026 — نسخة تجريبية من حمزة أحمد</p>
+</footer>
+
+<script>
+(function(){
+  var activities = [
+    {n:"هايبر ماركت", img:"https://happinessplaza.com/wp-content/uploads/2024/06/hayper-market-min.jpg"},
+    {n:"مطاعم", img:"https://happinessplaza.com/wp-content/uploads/2024/06/homebage-restursnt-min.jpg"},
+    {n:"كافيهات", img:"https://happinessplaza.com/wp-content/uploads/2024/06/homebage-cafe-min-1.jpg"},
+    {n:"صيدلية هابينس", img:"https://happinessplaza.com/wp-content/uploads/2024/06/pharmacy-min.jpg"},
+    {n:"سينما", img:"https://happinessplaza.com/wp-content/uploads/2024/06/cinema-min.jpg"},
+    {n:"فندق بلازا", img:"https://happinessplaza.com/wp-content/uploads/2024/06/room-with-two-beds-large-window-that-says-sea-it-min.jpg"},
+    {n:"جزيرة هابينس", img:"https://happinessplaza.com/wp-content/uploads/2024/06/happiness-island-min.jpg"},
+    {n:"Joy Park للأطفال", img:"https://happinessplaza.com/wp-content/uploads/2024/05/OKCindoorplayground.jpg"},
+    {n:"قاعة مناسبات", img:"https://happinessplaza.com/wp-content/uploads/2024/06/event-hall-min.jpg"},
+    {n:"Guru Fit نادي صحي", img:"https://happinessplaza.com/wp-content/uploads/2024/06/healthy-club-min.jpg"},
+    {n:"جيم", img:"https://happinessplaza.com/wp-content/uploads/2024/06/gym-min.jpg"},
+    {n:"سبا", img:"https://happinessplaza.com/wp-content/uploads/2024/06/spa.jpg"}
+  ];
+  var phones = ["0963339001","01224853493","01224854391","01227777104"];
+
+  // Activity cards (plain cards, no links)
+  var grid = document.getElementById("actGrid");
+  activities.forEach(function(a){
+    var fig = document.createElement("figure");
+    fig.className = "card";
+    var ph = document.createElement("div");
+    ph.className = "ph";
+    var img = document.createElement("img");
+    img.src = a.img; img.alt = a.n; img.loading = "lazy"; img.decoding = "async";
+    img.width = 600; img.height = 450;
+    img.onerror = function(){ this.style.visibility = "hidden"; };
+    ph.appendChild(img);
+    var cap = document.createElement("figcaption");
+    var b = document.createElement("bdi"); b.textContent = a.n;
+    cap.appendChild(b);
+    fig.appendChild(ph); fig.appendChild(cap);
+    grid.appendChild(fig);
+  });
+
+  // Phone links
+  var icon = '<span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>';
+  var list = document.getElementById("phoneList");
+  phones.forEach(function(p){
+    var li = document.createElement("li");
+    li.innerHTML = '<a href="tel:' + p + '" aria-label="اتصل على ' + p + '"><span class="num">' + p + '</span>' + icon + '</a>';
+    list.appendChild(li);
+  });
+
+  // Logo fallback
+  var logo = document.getElementById("logoImg");
+  logo.onerror = function(){
+    var s = document.createElement("span");
+    s.className = "logo-text"; s.textContent = "هابينس بلازا";
+    logo.replaceWith(s);
+  };
+
+  // Keep anchor offset matched to sticky header height
+  var header = document.querySelector("header.site");
+  function setHH(){ document.documentElement.style.setProperty("--hh", header.offsetHeight + "px"); }
+  setHH();
+  window.addEventListener("resize", setHH);
+  window.addEventListener("load", setHH);
+
+  // Highlight current menu item
+  var links = document.querySelectorAll("nav.menu a");
+  var map = {};
+  links.forEach(function(l){ map[l.getAttribute("href").slice(1)] = l; });
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          links.forEach(function(l){ l.classList.remove("active"); });
+          if (map[e.target.id]) map[e.target.id].classList.add("active");
+        }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px"});
+    Object.keys(map).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
